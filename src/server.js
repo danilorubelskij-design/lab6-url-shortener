@@ -28,12 +28,24 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/links', linksRouter);
 
-// Обробка неіснуючих маршрутів
+// GET /:code — атомарний інкремент кліків і тимчасовий редірект 302
+app.get('/:code', async (req, res) => {
+  const row = await db.oneOrNone(
+    'UPDATE links SET clicks = clicks + 1 WHERE code = $1 RETURNING original_url',
+    [req.params.code]
+  );
+
+  if (!row) {
+    return res.status(404).json({ error: 'Short link not found' });
+  }
+
+  return res.redirect(302, row.original_url);
+});
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Глобальний обробник помилок (рівно 4 аргументи!)
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
     return res.status(400).json({ error: 'Invalid JSON payload' });
