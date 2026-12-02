@@ -1,0 +1,71 @@
+curl -X 'GET' \
+  'http://localhost:8080/health' \
+  -H 'accept: */*'
+
+curl -X 'GET' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*'
+
+
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "originalUrl": "https://lnu.edu.ua",
+  "alias": "promo-2026"
+}'
+
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "originalUrl": "https://lnu.edu.ua"
+}'
+
+curl -X 'GET' \
+  'http://localhost:8080/api/links/promo-2026' \
+  -H 'accept: */*'
+
+curl -X 'GET' \
+  'http://localhost:8080/api/links/unknown999' \
+  -H 'accept: */*'
+
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/promo-2026' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "originalUrl": "https://electronics.lnu.edu.ua"
+}'
+
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/promo-2026' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "originalUrl": "javascript:alert(1)"
+}'
+
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/unknowm999' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "originalUrl": "https://lnu.edu.ua"
+}'
+
+curl -X 'GET' \
+  'http://localhost:8080/unknown999' \
+  -H 'accept: */*'
+
+curl -i  -X 'GET' \
+  'http://localhost:8080/promo-2026' \
+  -H 'accept: */*'
+
+curl -X 'DELETE' \
+  'http://localhost:8080/api/links/promo-2026' \
+  -H 'accept: */*'
+
+
