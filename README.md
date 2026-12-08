@@ -9,7 +9,7 @@
 
 1. Клонуйте репозиторій і перейдіть у теку проєкту:
    ```bash
-   git clone [https://github.com/danilorubelskij-design/lab6-url-shortener.git](https://github.com/danilorubelskij-design/lab6-url-shortener.git)
+   git clone https://github.com/danilorubelskij-design/lab6-url-shortener.git
    cd lab6-url-shortener
    ```
 
